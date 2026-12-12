@@ -116,6 +116,7 @@ Set via environment or a local `.env` (loaded automatically). **Never commit
 | `DROBO_DB_PATH` | `data/history.db` | SQLite history file |
 | `DROBO_ENABLE_CONTROL` | `0` | Enable the `/settings` write actions |
 | `NTFY_URL` | — | Optional ntfy push URL for reachability/error/capacity alerts; disabled if unset (see `drobo/notify.py`) |
+| `NTFY_TOKEN` | — | Optional write-only ntfy access token, sent as `Authorization: Bearer` (never in the URL, never logged); kept out of git |
 
 The unauthenticated NASD stream (port 5000) needs **no** credentials; only the
 throughput/hardware SSH features use `DROBO_USERNAME` / `DROBO_PASSWORD`.
@@ -159,7 +160,7 @@ drobo-dashboard/
 │  ├─ hardware.py       SSH /proc CPU/RAM/load/IO + top monitor
 │  ├─ history.py        SQLite persistence (capacity, errors, tp, hardware, reachability)
 │  ├─ alerts.py         ntfy alert-transition tracking (reachability, severity, errors)
-│  ├─ notify.py         best-effort ntfy client (NTFY_URL; no-ops if unset)
+│  ├─ notify.py         best-effort ntfy client (NTFY_URL + optional NTFY_TOKEN; no-ops if unset)
 │  ├─ control.py        DIRNETTM (port 5001) identify/restart
 │  └─ rawdump.py        full field dump for /stats & /api/raw
 ├─ templates/*.html     one per page
